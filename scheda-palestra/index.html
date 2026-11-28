@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La mia scheda</title>
+<meta name="description" content="Crea la tua scheda di allenamento, registra carichi e ripetizioni, usa il timer di recupero e segui i tuoi progressi.">
+<meta name="theme-color" content="#111113">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="La mia scheda">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand wide">LA MIA<span>/</span>SCHEDA</div>
+</header>
+
+<section class="view" id="v-oggi"></section>
+<section class="view" id="v-scheda"></section>
+<section class="view" id="v-progressi"></section>
+
+<!-- Timer di recupero / esercizio a tempo -->
+<div class="timer hidden" id="timer" aria-live="polite">
+  <div class="tbar"><i id="tfill"></i></div>
+  <div class="trow">
+    <div class="tinfo">
+      <div class="tlab" id="tlabel">RECUPERO</div>
+      <div class="tn" id="tname"></div>
+      <div class="tx" id="tnext"></div>
+    </div>
+    <div class="tt wide" id="ttime">0:00</div>
+  </div>
+  <div class="tbtns">
+    <button type="button" data-a="-15">−15"</button>
+    <button type="button" data-a="+15">+15"</button>
+    <button type="button" data-a="stop" id="tstop">Chiudi</button>
+  </div>
+</div>
+
+<!-- Avvisi brevi -->
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Pannello modale (modifica esercizi, giorni, schede, conferme) -->
+<div class="sheet-bg" id="sheet-bg" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<input type="file" id="file-in" accept="application/json,.json" hidden>
+
+<nav class="tabbar"><div class="in">
+  <button type="button" data-v="oggi"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>OGGI</button>
+  <button type="button" data-v="scheda"><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>SCHEDA</button>
+  <button type="button" data-v="progressi"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>PROGRESSI</button>
+</div></nav>
+
+<script src="app.js"></script>
+</body>
+</html>
